@@ -39,10 +39,10 @@ photon-decoder  = { path = "crates/photon-decoder" }
 photon-renderer = { path = "crates/photon-renderer" }
 photon-benchmark = { path = "crates/photon-benchmark" }
 raptorq   = "2"
-sha2      = "0.10"
-zstd      = { version = "0.13", default-features = false }
+sha2      = "0.11"
+zstd      = { version = "0.14", default-features = false }
 rayon     = "1.10"
-thiserror = "1"
+thiserror = "2"
 
 [profile.release]
 opt-level = 3
