@@ -37,13 +37,13 @@ jobs:
           RUSTDOCFLAGS: "-D warnings"
 
   rust-msrv:
-    name: Core check (MSRV 1.88)
+    name: Core check (MSRV 1.89)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@1.88.0
+      - uses: dtolnay/rust-toolchain@1.89.0
       - uses: Swatinem/rust-cache@v2
-      - name: Check workspace compiles on Rust 1.88
+      - name: Check workspace compiles on Rust 1.89
         run: cargo check --workspace --all-targets --locked
 
   cli-transmitter:

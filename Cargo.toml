@@ -21,7 +21,7 @@ exclude = ["apps/windows-transmitter", "apps/cli-transmitter"]
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.88"
+rust-version = "1.89"
 license = "MIT"
 repository = "https://github.com/SubhamSubhasisPatra/photonbridge"
 homepage = "https://github.com/SubhamSubhasisPatra/photonbridge"

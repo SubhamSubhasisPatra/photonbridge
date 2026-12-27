@@ -24,7 +24,7 @@
 <p>
   <a href="https://github.com/SubhamSubhasisPatra/photonbridge/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/SubhamSubhasisPatra/photonbridge/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1D1D1F?style=flat-square" /></a>
-  <img alt="Core: Rust 1.88+" src="https://img.shields.io/badge/core-Rust%201.88%2B-2E9FF4?style=flat-square" />
+  <img alt="Core: Rust 1.89+" src="https://img.shields.io/badge/core-Rust%201.89%2B-2E9FF4?style=flat-square" />
   <img alt="CLI: Py · JS · Go · C++ · Java" src="https://img.shields.io/badge/CLI-Py%20%C2%B7%20JS%20%C2%B7%20Go%20%C2%B7%20C%2B%2B%20%C2%B7%20Java-1D1D1F?style=flat-square" />
   <img alt="FEC: RaptorQ RFC 6330" src="https://img.shields.io/badge/FEC-RaptorQ%20RFC%206330-38D9A0?style=flat-square" />
   <img alt="Integrity: SHA-256" src="https://img.shields.io/badge/integrity-SHA--256-62666D?style=flat-square" />
