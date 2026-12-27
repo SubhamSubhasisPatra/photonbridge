@@ -4,7 +4,7 @@
 
 | Component | Needs |
 |---|---|
-| Core, tests, benchmarks | Rust 1.80 or newer (`rustup`), any of macOS, Linux, Windows |
+| Core, tests, benchmarks | Rust 1.88 or newer (`rustup`), any of macOS, Linux, Windows |
 | Windows transmitter | Windows 11, Rust with the MSVC toolchain (Visual Studio Build Tools, "Desktop development with C++"), a GPU with DirectX 12 or Vulkan |
 | macOS transmitter | macOS 13 or newer on Apple silicon, Xcode 15 or newer, [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) |
 | iOS receiver | Xcode 15 or newer, an Apple developer account (a free one is enough to install on your own phone), iOS 17 or newer |

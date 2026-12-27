@@ -20,5 +20,5 @@ photon-archive.workspace = true
 photon-decoder.workspace = true
 photon-renderer.workspace = true
 rayon.workspace = true
-png = "0.17"
+png = "0.18"
 libc = "0.2"

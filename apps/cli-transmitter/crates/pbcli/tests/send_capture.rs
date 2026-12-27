@@ -7,6 +7,7 @@
 
 use std::path::PathBuf;
 use std::process::Command;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use pb_frame::{Options, Session};
 use pb_term::{decode_for_test, decode_palette_for_test, place, TermSize, SYNC_BEGIN, SYNC_END};
@@ -36,7 +37,9 @@ fn presents(stream: &[u8]) -> Vec<&[u8]> {
 }
 
 fn test_file(name: &str, len: usize) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("pbcli-test-{}", std::process::id()));
+    static NEXT_ID: AtomicUsize = AtomicUsize::new(0);
+    let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
+    let dir = std::env::temp_dir().join(format!("pbcli-test-{}-{}", std::process::id(), id));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join(name);
     let mut state = 0x1234_5678_9ABC_DEF0u64;

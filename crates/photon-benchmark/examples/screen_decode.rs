@@ -13,12 +13,14 @@
 use photon_codec::{ImageFrame, PixelFormat};
 use photon_decoder::Demodulator;
 use std::fs::File;
+use std::io::BufReader;
 
 fn load_png(path: &str) -> (usize, usize, Vec<u8>, String) {
-    let mut dec = png::Decoder::new(File::open(path).unwrap_or_else(|e| panic!("{path}: {e}")));
+    let file = File::open(path).unwrap_or_else(|e| panic!("{path}: {e}"));
+    let mut dec = png::Decoder::new(BufReader::new(file));
     dec.set_transformations(png::Transformations::EXPAND);
     let mut reader = dec.read_info().expect("png header");
-    let mut buf = vec![0u8; reader.output_buffer_size()];
+    let mut buf = vec![0u8; reader.output_buffer_size().expect("png output buffer size")];
     let info = reader.next_frame(&mut buf).expect("png data");
     let (w, h) = (info.width as usize, info.height as usize);
     let sixteen = info.bit_depth == png::BitDepth::Sixteen;

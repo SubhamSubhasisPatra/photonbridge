@@ -59,8 +59,8 @@ By participating in this project, you agree to abide by the
 
 ## Development Setup
 
-- **Core workspace, tests, benchmarks, `pbcli`:** Rust 1.80+ via
-  [rustup](https://rustup.rs).
+- **Core workspace, tests, benchmarks:** Rust 1.88+ via
+  [rustup](https://rustup.rs) (`apps/cli-transmitter` builds on Rust 1.80+).
 - **Windows transmitter:** Rust 1.95+ (MSVC toolchain / Visual Studio Build
   Tools on Windows 11; also compiles and smoke-tests on macOS/Linux).
 - **macOS / iOS apps:** macOS 13+, Xcode 15+, and
