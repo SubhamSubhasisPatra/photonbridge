@@ -1,0 +1,8 @@
+[package]
+name = "pb-term"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Terminal control and half-block rendering for Windows and Unix (std only)"
+
+[dependencies]

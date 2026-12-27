@@ -1,0 +1,67 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 480' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12'>
+<rect width='860' height='480' fill='white'/>
+<text x='78' y='26' font-size='16' font-weight='600' fill='#111827'>Verified goodput by payload (SIMULATED link)</text>
+<text x='374' y='466' text-anchor='middle' fill='#374151'>payload</text>
+<text transform='translate(18,234) rotate(-90)' text-anchor='middle' fill='#374151'>Mbit/s of original file bytes</text>
+<line x1='78' y1='420' x2='670' y2='420' stroke='#e5e7eb'/><text x='70' y='424' text-anchor='end' fill='#6b7280'>0</text>
+<line x1='78' y1='354.5361782643218' x2='670' y2='354.5361782643218' stroke='#e5e7eb'/><text x='70' y='358.5361782643218' text-anchor='end' fill='#6b7280'>50</text>
+<line x1='78' y1='289.0723565286436' x2='670' y2='289.0723565286436' stroke='#e5e7eb'/><text x='70' y='293.0723565286436' text-anchor='end' fill='#6b7280'>100</text>
+<line x1='78' y1='223.60853479296534' x2='670' y2='223.60853479296534' stroke='#e5e7eb'/><text x='70' y='227.60853479296534' text-anchor='end' fill='#6b7280'>150</text>
+<line x1='78' y1='158.14471305728716' x2='670' y2='158.14471305728716' stroke='#e5e7eb'/><text x='70' y='162.14471305728716' text-anchor='end' fill='#6b7280'>200</text>
+<line x1='78' y1='92.68089132160895' x2='670' y2='92.68089132160895' stroke='#e5e7eb'/><text x='70' y='96.68089132160895' text-anchor='end' fill='#6b7280'>250</text>
+<text x='107.6' y='438' text-anchor='middle' fill='#6b7280'>100 KB random</text>
+<rect x='83.9' y='397.7' width='10.9' height='22.3' fill='#2563eb'/>
+<rect x='95.8' y='386.0' width='10.9' height='34.0' fill='#dc2626'/>
+<rect x='107.6' y='360.0' width='10.9' height='60.0' fill='#059669'/>
+<rect x='119.4' y='407.8' width='10.9' height='12.2' fill='#d97706'/>
+<text x='166.79999999999998' y='438' text-anchor='middle' fill='#6b7280'>100 KB source</text>
+<rect x='143.1' y='390.4' width='10.9' height='29.6' fill='#2563eb'/>
+<rect x='155.0' y='365.2' width='10.9' height='54.8' fill='#dc2626'/>
+<rect x='166.8' y='363.7' width='10.9' height='56.3' fill='#059669'/>
+<rect x='178.6' y='390.3' width='10.9' height='29.7' fill='#d97706'/>
+<text x='226' y='438' text-anchor='middle' fill='#6b7280'>1 MB random</text>
+<rect x='202.3' y='400.0' width='10.9' height='20.0' fill='#2563eb'/>
+<rect x='214.2' y='381.7' width='10.9' height='38.3' fill='#dc2626'/>
+<rect x='226.0' y='340.5' width='10.9' height='79.5' fill='#059669'/>
+<rect x='237.8' y='409.0' width='10.9' height='11.0' fill='#d97706'/>
+<text x='285.20000000000005' y='438' text-anchor='middle' fill='#6b7280'>1 MB source</text>
+<rect x='261.5' y='313.3' width='10.9' height='106.7' fill='#2563eb'/>
+<rect x='273.4' y='259.4' width='10.9' height='160.6' fill='#dc2626'/>
+<rect x='285.2' y='190.1' width='10.9' height='229.9' fill='#059669'/>
+<rect x='297.0' y='365.9' width='10.9' height='54.1' fill='#d97706'/>
+<text x='344.40000000000003' y='438' text-anchor='middle' fill='#6b7280'>10 MB random</text>
+<rect x='320.7' y='400.2' width='10.9' height='19.8' fill='#2563eb'/>
+<rect x='332.6' y='380.9' width='10.9' height='39.1' fill='#dc2626'/>
+<rect x='344.4' y='335.9' width='10.9' height='84.1' fill='#059669'/>
+<rect x='356.2' y='409.1' width='10.9' height='10.9' fill='#d97706'/>
+<text x='403.6' y='438' text-anchor='middle' fill='#6b7280'>10 MB source</text>
+<rect x='379.9' y='320.1' width='10.9' height='99.9' fill='#2563eb'/>
+<rect x='391.8' y='241.7' width='10.9' height='178.3' fill='#dc2626'/>
+<rect x='403.6' y='92.1' width='10.9' height='327.9' fill='#059669'/>
+<rect x='415.4' y='362.6' width='10.9' height='57.4' fill='#d97706'/>
+<text x='462.80000000000007' y='438' text-anchor='middle' fill='#6b7280'>50 MB random</text>
+<rect x='439.1' y='400.3' width='10.9' height='19.7' fill='#2563eb'/>
+<rect x='451.0' y='380.9' width='10.9' height='39.1' fill='#dc2626'/>
+<rect x='462.8' y='335.1' width='10.9' height='84.9' fill='#059669'/>
+<rect x='474.6' y='409.1' width='10.9' height='10.9' fill='#d97706'/>
+<text x='522' y='438' text-anchor='middle' fill='#6b7280'>50 MB source</text>
+<rect x='498.3' y='319.4' width='10.9' height='100.6' fill='#2563eb'/>
+<rect x='510.2' y='235.3' width='10.9' height='184.7' fill='#dc2626'/>
+<rect x='522.0' y='85.0' width='10.9' height='335.0' fill='#059669'/>
+<rect x='533.8' y='362.1' width='10.9' height='57.9' fill='#d97706'/>
+<text x='581.2' y='438' text-anchor='middle' fill='#6b7280'>100 MB random</text>
+<rect x='557.5' y='400.4' width='10.9' height='19.6' fill='#2563eb'/>
+<rect x='569.4' y='380.9' width='10.9' height='39.1' fill='#dc2626'/>
+<rect x='581.2' y='334.7' width='10.9' height='85.3' fill='#059669'/>
+<rect x='593.0' y='409.1' width='10.9' height='10.9' fill='#d97706'/>
+<text x='640.4000000000001' y='438' text-anchor='middle' fill='#6b7280'>100 MB source</text>
+<rect x='616.7' y='318.6' width='10.9' height='101.4' fill='#2563eb'/>
+<rect x='628.6' y='253.3' width='10.9' height='166.7' fill='#dc2626'/>
+<rect x='640.4' y='75.6' width='10.9' height='344.4' fill='#059669'/>
+<rect x='652.2' y='361.6' width='10.9' height='58.4' fill='#d97706'/>
+<rect x='78' y='48' width='592' height='372' fill='none' stroke='#9ca3af'/>
+<rect x='686' y='56' width='12' height='12' rx='2' fill='#2563eb'/><text x='704' y='66.5' fill='#111827'>balanced-30</text>
+<rect x='686' y='76' width='12' height='12' rx='2' fill='#dc2626'/><text x='704' y='86.5' fill='#111827'>balanced-60</text>
+<rect x='686' y='96' width='12' height='12' rx='2' fill='#059669'/><text x='704' y='106.5' fill='#111827'>fast-60</text>
+<rect x='686' y='116' width='12' height='12' rx='2' fill='#d97706'/><text x='704' y='126.5' fill='#111827'>robust-30-harsh</text>
+</svg>

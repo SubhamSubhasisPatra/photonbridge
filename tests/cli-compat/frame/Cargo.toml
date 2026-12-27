@@ -1,0 +1,18 @@
+[package]
+name = "cli-compat-frame"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Checks the std-only terminal transmitter (frame) against the reference implementation"
+
+[dependencies]
+pb-frame = { path = "../../../apps/cli-transmitter/crates/pb-frame" }
+pb-base = { path = "../../../apps/cli-transmitter/crates/pb-base" }
+photon-protocol.workspace = true
+photon-fec.workspace = true
+photon-archive.workspace = true
+photon-codec.workspace = true
+photon-decoder.workspace = true
+photon-renderer.workspace = true
+photon-benchmark.workspace = true

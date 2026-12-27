@@ -1,0 +1,8 @@
+[package]
+name = "pb-base"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Checksums, GF(256), Reed-Solomon and the PB/1 wire structures (std only)"
+
+[dependencies]

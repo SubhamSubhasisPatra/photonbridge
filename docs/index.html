@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotonBridge Docs — Optical File Transfer</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --bg-sidebar: #f3f1ea;
+      --surface: #ffffff;
+      --surface-muted: #f0eee6;
+      --ink: #141413;
+      --ink-muted: #5f5d55;
+      --ink-subtle: #827f76;
+      --accent: #c15f3c;
+      --accent-soft: rgba(193, 95, 60, 0.11);
+      --border: #e4e0d5;
+      --code-bg: #1c1b18;
+      --code-fg: #f3f0e6;
+      --ok: #2e7d52;
+      --ok-soft: rgba(46, 125, 82, 0.12);
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sidebar-w: 268px;
+    }
+
+    html.dark {
+      --bg: #141413;
+      --bg-sidebar: #1a1917;
+      --surface: #1f1e1b;
+      --surface-muted: #262521;
+      --ink: #faf9f5;
+      --ink-muted: #b8b4a8;
+      --ink-subtle: #8c887d;
+      --accent: #df825f;
+      --accent-soft: rgba(223, 130, 95, 0.16);
+      --border: #2f2d28;
+      --code-bg: #0f0e0d;
+      --code-fg: #efeadd;
+      --ok: #68c18b;
+      --ok-soft: rgba(104, 193, 139, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout shell */
+    .shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 6px;
+    }
+    .brand a {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .theme-btn:hover { color: var(--ink); border-color: var(--accent); }
+
+    .search-box {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-subtle);
+      padding: 0 8px;
+      margin: 8px 0 4px;
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-list a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: background 0.12s, color 0.12s;
+    }
+    .nav-list a:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+    .nav-list a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Mobile topbar */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Main content */
+    main {
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 40px 96px;
+    }
+
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 24px;
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin: 0 0 16px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 22px 0 8px;
+    }
+    p {
+      margin: 0 0 14px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+    p strong { color: var(--ink); }
+
+    .callout {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .callout strong { color: var(--ink); }
+
+    /* Pill / Badges */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+    }
+    .pill.accent {
+      border-color: transparent;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .pill.ok {
+      border-color: transparent;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    /* Cards grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .card p { font-size: 13.5px; margin: 0; }
+    .metric {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    /* Language Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 16px 0 10px;
+    }
+    .tab-btn {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Code blocks with copy */
+    .code-wrap {
+      position: relative;
+      margin: 12px 0 18px;
+    }
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.62;
+      padding: 18px 20px;
+      border-radius: 12px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #efeadd;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    code.inline {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--surface-muted);
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      color: var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      margin: 16px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-subtle);
+      background: var(--surface-muted);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Calculator */
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin: 18px 0;
+    }
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .calc-controls label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    select, input[type="range"] { width: 100%; }
+    select {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+    }
+    input[type="range"] { accent-color: var(--accent); }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .stat .lbl { font-size: 11.5px; color: var(--ink-subtle); }
+    .stat .val { font-size: 19px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    footer {
+      padding-top: 28px;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--ink-muted); text-decoration: none; margin-right: 14px; }
+    footer a:hover { color: var(--accent); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      .mobile-bar { display: flex; }
+      aside {
+        display: none;
+        position: fixed;
+        inset: 52px auto 0 0;
+        width: 270px;
+        z-index: 50;
+        height: calc(100vh - 52px);
+      }
+      aside.open { display: flex; }
+      main { padding: 28px 20px 64px; }
+      .grid-3, .grid-2, .calc-controls { grid-template-columns: 1fr; }
+      .calc-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <strong style="font-family: var(--serif); font-size: 18px;">
+      <span class="dot" style="margin-right:6px;"></span>PhotonBridge Docs
+    </strong>
+    <div style="display:flex; gap:8px;">
+      <button class="theme-btn" id="mobileThemeBtn">Theme</button>
+      <button class="theme-btn" id="menuBtn">Menu</button>
+    </div>
+  </div>
+
+  <div class="shell">
+    <aside id="sidebar">
+      <div class="brand">
+        <a href="#overview"><span class="dot"></span>PhotonBridge</a>
+        <button class="theme-btn" id="themeBtn" title="Toggle light/dark">Dark</button>
+      </div>
+
+      <input class="search-box" id="docSearch" type="search" placeholder="Search documentation…" aria-label="Search documentation" />
+
+      <nav>
+        <div class="nav-group-label">Getting Started</div>
+        <ul class="nav-list">
+          <li><a href="#overview" class="active">Overview</a></li>
+          <li><a href="#quickstart">Quick Start</a></li>
+          <li><a href="#cli-ports">Polyglot CLI Ports</a></li>
+          <li><a href="#sample">Sample Output</a></li>
+        </ul>
+
+        <div class="nav-group-label">Architecture &amp; Spec</div>
+        <ul class="nav-list">
+          <li><a href="#architecture">One Core, Native Shells</a></li>
+          <li><a href="#protocol">Wire Protocol &amp; Tiles</a></li>
+          <li><a href="#calculator">Profiles &amp; Calculator</a></li>
+        </ul>
+
+        <div class="nav-group-label">Quality &amp; Open Source</div>
+        <ul class="nav-list">
+          <li><a href="#benchmarks">Benchmarks &amp; Status</a></li>
+          <li><a href="#testing">Testing &amp; Verification</a></li>
+          <li><a href="#docs-links">All Guides &amp; Repo</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <!-- OVERVIEW -->
+      <section id="overview" data-title="overview introduction light transfer sha256">
+        <div class="eyebrow">Documentation &middot; v0.1.0</div>
+        <h1>One-way file transfer over light.</h1>
+        <p>
+          <strong>PhotonBridge</strong> moves files from a display or terminal window to a camera with no network, no cable, no radio, and no return channel. Every transfer is verified bit-for-bit with <strong>SHA-256</strong> before any file is written to disk.
+        </p>
+
+        <div class="pills">
+          <span class="pill accent">RaptorQ RFC 6330</span>
+          <span class="pill">Reed-Solomon Inner FEC</span>
+          <span class="pill ok">Fail-Closed SHA-256</span>
+          <span class="pill">MIT License</span>
+          <span class="pill">6 CLI Languages</span>
+        </div>
+
+        <div class="callout">
+          <strong>Honesty about numbers:</strong> The Rust core, simulated-camera end-to-end tests (<strong>88 / 88 verified</strong>), and all five polyglot CLI ports pass locally. <strong>No real display-to-iPhone hardware transfer has been measured yet.</strong> Published real-world screen-to-phone goodput sits around ~3.4 Mbit/s (<a href="research.md" style="color: var(--accent);">research.md</a>).
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="metric">1.3 ms</div>
+            <h4>Encode per 1080p frame</h4>
+            <p>Measured on Apple M4 Pro. Zero per-frame allocation over a prebuilt template.</p>
+          </div>
+          <div class="card">
+            <div class="metric">2.0 ms</div>
+            <h4>Decode per 4K frame</h4>
+            <p>Measured on Apple M4 Pro on synthetic NV12 frames while tracking.</p>
+          </div>
+          <div class="card">
+            <div class="metric">6 langs</div>
+            <h4>Directly runnable CLIs</h4>
+            <p>Rust (full wire spec) plus zero-dependency Python, JS, Go, C++17, and Java.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK START -->
+      <section id="quickstart" data-title="quickstart install run build test">
+        <div class="eyebrow">Getting Started</div>
+        <h2>Quick Start</h2>
+        <p>Choose either the full Rust core &amp; native apps, or run a zero-dependency terminal transmitter against any file or folder immediately.</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy="qs-code">Copy</button>
+          <pre id="qs-code"><code># Run the full Rust core test suite (unit + simulated-camera end-to-end)
+cargo test --workspace --release
+
+# Or transmit any file immediately using a zero-dependency CLI port
+python3 apps/cli-ports/python/pbcli.py Cargo.toml --dry-run
+node apps/cli-ports/javascript/pbcli.mjs Cargo.toml --dry-run
+java apps/cli-ports/java/PbCli.java Cargo.toml --dry-run</code></pre>
+        </div>
+      </section>
+
+      <!-- POLYGLOT CLI PORTS -->
+      <section id="cli-ports" data-title="cli python javascript node go cpp c++ java rust pbcli source path">
+        <div class="eyebrow">Zero-Dependency Terminal Transmitters</div>
+        <h2>Polyglot CLI Ports</h2>
+        <p>Point any port at a <code class="inline">&lt;source-path&gt;</code> — file or directory. All five portable editions (<code class="inline">apps/cli-ports/</code>) emit the <strong>exact same</strong> sorted JSON manifest, <code class="inline">SHA-256</code> digest, <code class="inline">session_id</code>, and IEEE <code class="inline">CRC-32</code> packets.</p>
+
+        <div class="tabs" id="cliTabs" role="tablist">
+          <button class="tab-btn active" data-lang="python">Python</button>
+          <button class="tab-btn" data-lang="javascript">JavaScript</button>
+          <button class="tab-btn" data-lang="go">Go</button>
+          <button class="tab-btn" data-lang="cpp">C++17</button>
+          <button class="tab-btn" data-lang="java">Java</button>
+          <button class="tab-btn" data-lang="rust">Rust (Full)</button>
+        </div>
+
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy="cliCommand">Copy</button>
+          <pre id="cliCommand"><code></code></pre>
+        </div>
+        <p id="cliNote" style="font-size: 13px; color: var(--ink-subtle); margin-top: -8px;"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Option</th><th>Default</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="inline">&lt;source-path&gt;</code></td><td>required</td><td>File or folder path to pack and emit</td></tr>
+              <tr><td><code class="inline">--fps &lt;float&gt;</code></td><td><code class="inline">10</code></td><td>Frames per second</td></tr>
+              <tr><td><code class="inline">--cols / --rows</code></td><td><code class="inline">64 / 32</code></td><td>Module grid dimensions (2 rows per terminal line)</td></tr>
+              <tr><td><code class="inline">--payload-bytes</code></td><td><code class="inline">128</code></td><td>Payload bytes per packet</td></tr>
+              <tr><td><code class="inline">--once</code></td><td>off</td><td>Emit one complete pass and exit</td></tr>
+              <tr><td><code class="inline">--dry-run</code></td><td>off</td><td>Print manifest, SHA-256, packet count, and CRC-32 only</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SAMPLE OUTPUT -->
+      <section id="sample" data-title="sample output dry run sha256 crc32 parity">
+        <div class="eyebrow">Verified Parity</div>
+        <h2>Sample Output</h2>
+        <p>Running <code class="inline">--dry-run</code> on <code class="inline">Cargo.toml</code> produces identical hashes and packet checksums across Python, JavaScript, Go, C++17, and Java:</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy="sampleOut">Copy</button>
+          <pre id="sampleOut"><code>PhotonBridge CLI (Python / JS / Go / C++17 / Java)
+  source:          Cargo.toml
+  session_id:      32a0d257
+  files:           1
+  raw_bytes:       1913
+  container_bytes: 2069
+  sha256:          32a0d257332efd4fd519fb55716223449438fcf490380ca961855745eb46debc
+  packets:         17 (128 B payload/pkt)
+  first_crc32:     28cec0c3
+  frame_grid:      64x32 modules (64x16 chars)
+  est_pass_time:   1.70s @ 10.0 fps</code></pre>
+        </div>
+      </section>
+
+      <!-- ARCHITECTURE -->
+      <section id="architecture" data-title="architecture crates rust swift metal wgpu avfoundation">
+        <div class="eyebrow">System Design</div>
+        <h2>One Core, Native Shells</h2>
+        <p>All wire logic lives in the Rust workspace (<code class="inline">crates/</code>). Platform apps are thin shells so macOS and Windows transmitters emit bit-identical frames.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Component</th><th>Stack</th><th>Responsibility</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="inline">photon-protocol</code></td><td>Rust</td><td>Wire constants, headers, descriptors, CRC-32, whitening</td></tr>
+              <tr><td><code class="inline">photon-fec</code></td><td>Rust</td><td>GF(256), Reed-Solomon, interleaver, RaptorQ stream</td></tr>
+              <tr><td><code class="inline">photon-archive</code></td><td>Rust</td><td>PBAR container, zstd chunks, SHA-256, safe extract</td></tr>
+              <tr><td><code class="inline">photon-codec</code></td><td>Rust</td><td>320&times;180 layout, profiles, zero-alloc frame painter</td></tr>
+              <tr><td><code class="inline">photon-decoder</code></td><td>Rust</td><td>Finder lock, fiducial mesh, equaliser, demodulator</td></tr>
+              <tr><td><code class="inline">photon-ffi</code></td><td>Rust / C ABI</td><td>Static XCFramework bridge for Swift apps</td></tr>
+              <tr><td><code class="inline">apps/macos-transmitter</code></td><td>Swift / Metal</td><td>Fullscreen macOS transmitter</td></tr>
+              <tr><td><code class="inline">apps/windows-transmitter</code></td><td>Rust / egui / wgpu</td><td>Cross-platform desktop transmitter</td></tr>
+              <tr><td><code class="inline">apps/cli-transmitter</code></td><td>Zero-dep Rust</td><td>Full protocol terminal transmitter (<code class="inline">pbcli</code>)</td></tr>
+              <tr><td><code class="inline">apps/ios-receiver</code></td><td>Swift / AVFoundation</td><td>On-device 4K camera receiver (NV12 zero-copy)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PROTOCOL -->
+      <section id="protocol" data-title="protocol wire format packet header descriptor tiles finder">
+        <div class="eyebrow">Wire Specification</div>
+        <h2>Self-Describing Tiles &amp; Portable Packets</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Full Optical Frame (Rust Core)</h4>
+            <p>320&times;180 modules with 4 corner finders, dual RS-protected descriptors, a fiducial lattice for residual-mesh lens unwarping, and independent tiles with pilots, headers, RS parity, and CRC-32. See <a href="protocol-spec.md" style="color:var(--accent);">protocol-spec.md</a>.</p>
+          </div>
+          <div class="card">
+            <h4>Portable PB Packet (CLI Ports)</h4>
+            <p><code class="inline">[PB][ver=1][flags=0][session_id u32][frame_idx u32][total u32][len u16][payload][crc32 u32]</code> wrapping a sorted JSON manifest and raw file bytes inside a SHA-256 verified container.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILES & CALCULATOR -->
+      <section id="calculator" data-title="profiles calculator safe sturdy robust balanced fast bitrate throughput">
+        <div class="eyebrow">Arithmetic Capacity Explorer</div>
+        <h2>Profiles &amp; Throughput Calculator</h2>
+        <p>Explore theoretical max transport rates for a 1920&times;1080 frame (assuming every tile decodes). Start with <code class="inline">sturdy</code> or <code class="inline">safe</code> on real hardware.</p>
+
+        <div class="calc-box">
+          <div class="calc-controls">
+            <div>
+              <label for="calcProfile">Profile</label>
+              <select id="calcProfile">
+                <option value="safe">safe — 2 modules, B&amp;W</option>
+                <option value="sturdy" selected>sturdy — 4/3 module, B&amp;W (default)</option>
+                <option value="prototype">prototype — 4 px, B&amp;W</option>
+                <option value="robust">robust — 4 px, 8 colours</option>
+                <option value="balanced">balanced — 3 px, 8 colours</option>
+                <option value="fast">fast — 2 px, 8 colours</option>
+              </select>
+            </div>
+            <div>
+              <label for="calcFps">Frame rate: <span id="fpsLabel">10 fps</span></label>
+              <input id="calcFps" type="range" min="5" max="60" step="5" value="10" />
+            </div>
+            <div>
+              <label for="calcSize">Archive size: <span id="sizeLabel">1 MB</span></label>
+              <input id="calcSize" type="range" min="1" max="100" step="1" value="1" />
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="stat"><div class="lbl">Payload / frame</div><div class="val" id="statPayload">2,976 B</div></div>
+            <div class="stat"><div class="lbl">Max transport</div><div class="val" id="statRate">238 kbit/s</div></div>
+            <div class="stat"><div class="lbl">Est. pass time</div><div class="val" id="statTime">34 s</div></div>
+            <div class="stat"><div class="lbl">Best for</div><div class="val" id="statUse" style="font-size:14px;">First hardware link</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENCHMARKS -->
+      <section id="benchmarks" data-title="benchmarks performance simulated arithmetic measured">
+        <div class="eyebrow">Evidence Classification</div>
+        <h2>Benchmarks &amp; Status</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Scenario</th><th>Result</th><th>Class</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><em>sturdy</em> (default, 1080p, 10 fps)</td><td>238 kbit/s &middot; 1 MB in 34 s</td><td>Arithmetic</td></tr>
+              <tr><td><em>balanced</em> (100 MB random, 30 data fps)</td><td>15.0 Mbit/s (52.6 s)</td><td>Simulated</td></tr>
+              <tr><td><em>balanced</em> (100 MB random, 60 data fps @ 120 fps cam)</td><td>29.8 Mbit/s (26.3 s)</td><td>Simulated</td></tr>
+              <tr><td><em>balanced</em> (100 MB source tree, 5.6&times; zstd)</td><td>77 Mbit/s original bytes</td><td>Simulated</td></tr>
+              <tr><td>Simulated transfers verified</td><td>88 / 88</td><td>Simulated</td></tr>
+              <tr><td>1080p frame encode / 4K tracking decode</td><td>1.3 ms / 2.0 ms</td><td>Measured (M4 Pro)</td></tr>
+              <tr><td>Real display &rarr; real iPhone</td><td>Not yet measured</td><td>Hardware</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TESTING -->
+      <section id="testing" data-title="testing ci verification cargo test">
+        <div class="eyebrow">Quality Assurance</div>
+        <h2>Testing &amp; Verification</h2>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy="testCode">Copy</button>
+          <pre id="testCode"><code># Full core workspace (unit + end-to-end simulated camera + robustness)
+cargo test --workspace --release --locked
+
+# Zero-dependency polyglot CLI parity check (Py · JS · Go · C++ · Java)
+scripts/test-cli-ports.sh
+
+# Full headless suite (core + pbcli + desktop self-test + CLI ports)
+scripts/test-all.sh
+
+# Verify Rust core compatibility tests against CLI transmitter
+cargo test -p cli-compat-base -p cli-compat-fountain -p cli-compat-frame --release</code></pre>
+        </div>
+      </section>
+
+      <!-- LINKS -->
+      <section id="docs-links" data-title="documentation guides contributing security license graph">
+        <div class="eyebrow">Explore Further</div>
+        <h2>Guides &amp; Repository Standards</h2>
+        <div class="grid-3">
+          <div class="card"><h4><a href="installation.md" style="color:var(--ink);text-decoration:none;">Installation Guide &rarr;</a></h4><p>Requirements, Apple XCFramework, Windows/macOS/iOS builds.</p></div>
+          <div class="card"><h4><a href="architecture.md" style="color:var(--ink);text-decoration:none;">Architecture &rarr;</a></h4><p>Transmit/receive pipeline, finder lock, design trade-offs.</p></div>
+          <div class="card"><h4><a href="protocol-spec.md" style="color:var(--ink);text-decoration:none;">Protocol Spec &rarr;</a></h4><p>Descriptors, tiles, RS coding, RaptorQ, PBAR container.</p></div>
+          <div class="card"><h4><a href="performance.md" style="color:var(--ink);text-decoration:none;">Performance &rarr;</a></h4><p>How every metric is defined, measured, and labeled.</p></div>
+          <div class="card"><h4><a href="troubleshooting.md" style="color:var(--ink);text-decoration:none;">Troubleshooting &rarr;</a></h4><p>First-light checklist, focus, glare, and rolling shutter.</p></div>
+          <div class="card"><h4><a href="research.md" style="color:var(--ink);text-decoration:none;">Research &amp; Prior Art &rarr;</a></h4><p>Physical channel limits, published benchmarks, and upgrade paths.</p></div>
+        </div>
+      </section>
+
+      <footer>
+        <div>PhotonBridge &middot; MIT License</div>
+        <div>
+          <a href="../CONTRIBUTING.md">Contributing</a>
+          <a href="../CODE_OF_CONDUCT.md">Code of Conduct</a>
+          <a href="../SECURITY.md">Security</a>
+          <a href="../CHANGELOG.md">Changelog</a>
+          <a href="../THIRD_PARTY_LICENSES.md">Licenses</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const CLI_EXAMPLES = {
+      python: {
+        cmd: "python3 apps/cli-ports/python/pbcli.py /path/to/file_or_dir\n# Dry-run summary:\npython3 apps/cli-ports/python/pbcli.py Cargo.toml --dry-run",
+        note: "Zero dependencies · Requires Python 3.9+ · Byte-exact PB manifest + SHA-256 + CRC-32."
+      },
+      javascript: {
+        cmd: "node apps/cli-ports/javascript/pbcli.mjs /path/to/file_or_dir\n# Dry-run summary:\nnode apps/cli-ports/javascript/pbcli.mjs Cargo.toml --dry-run",
+        note: "Zero dependencies · Requires Node.js 18+ · Native ESM module."
+      },
+      go: {
+        cmd: "(cd apps/cli-ports/go && go run . /path/to/file_or_dir)\n# Dry-run summary:\n(cd apps/cli-ports/go && go run . ../../../Cargo.toml --dry-run)",
+        note: "Zero external modules · Go stdlib only (Go 1.21+)."
+      },
+      cpp: {
+        cmd: "(cd apps/cli-ports/cpp && make && ./pbcli /path/to/file_or_dir)\n# Dry-run summary:\n(cd apps/cli-ports/cpp && ./pbcli ../../../Cargo.toml --dry-run)",
+        note: "Zero dependencies · Built-in FIPS 180-4 SHA-256 & IEEE CRC-32 (C++17)."
+      },
+      java: {
+        cmd: "java apps/cli-ports/java/PbCli.java /path/to/file_or_dir\n# Dry-run summary:\njava apps/cli-ports/java/PbCli.java Cargo.toml --dry-run",
+        note: "Single-file direct launch (no javac step needed) · JDK 11+."
+      },
+      rust: {
+        cmd: "(cd apps/cli-transmitter && cargo run --release -- send /path/to/file_or_dir)\n# Self-test:\n(cd apps/cli-transmitter && cargo run --release -- selftest)",
+        note: "Full PhotonBridge wire protocol · RaptorQ RFC 6330 + Reed-Solomon + 320×180 finders."
+      }
+    };
+
+    const PROFILES = {
+      safe:      { payload: 1296,   use: "Fallback: soft focus" },
+      sturdy:    { payload: 2976,   use: "First hardware link" },
+      prototype: { payload: 11667,  use: "Sharp, fills frame" },
+      robust:    { payload: 35000,  use: "Handheld, ~50 cm" },
+      balanced:  { payload: 63333,  use: "Simulation baseline" },
+      fast:      { payload: 140000, use: "Tripod, exact focus" },
+    };
+
+    // Theme toggle
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+      const label = document.documentElement.classList.contains("dark") ? "Light" : "Dark";
+      document.getElementById("themeBtn").textContent = label;
+    }
+    document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+    document.getElementById("mobileThemeBtn").addEventListener("click", toggleTheme);
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("open");
+    });
+
+    // CLI language tabs
+    function setLang(lang) {
+      document.querySelectorAll("#cliTabs .tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      document.getElementById("cliCommand").textContent = CLI_EXAMPLES[lang].cmd;
+      document.getElementById("cliNote").textContent = CLI_EXAMPLES[lang].note;
+    }
+    document.querySelectorAll("#cliTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+    setLang("python");
+
+    // Copy buttons
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = document.getElementById(btn.dataset.copy).innerText;
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => (btn.textContent = old), 1200);
+        } catch {}
+      });
+    });
+
+    // Calculator
+    function updateCalc() {
+      const p = PROFILES[document.getElementById("calcProfile").value];
+      const fps = Number(document.getElementById("calcFps").value);
+      const mb = Number(document.getElementById("calcSize").value);
+      const mbps = (p.payload * 8 * fps) / 1e6;
+      const secs = (mb * 1e6 * 8) / (mbps * 1e6);
+      document.getElementById("fpsLabel").textContent = fps + " fps";
+      document.getElementById("sizeLabel").textContent = mb + " MB";
+      document.getElementById("statPayload").textContent = p.payload.toLocaleString() + " B";
+      document.getElementById("statRate").textContent = mbps < 1 ? Math.round(mbps * 1000) + " kbit/s" : mbps.toFixed(1) + " Mbit/s";
+      document.getElementById("statTime").textContent = secs < 60 ? Math.max(1, Math.round(secs)) + " s" : Math.floor(secs / 60) + "m " + String(Math.round(secs % 60)).padStart(2, "0") + "s";
+      document.getElementById("statUse").textContent = p.use;
+    }
+    ["calcProfile", "calcFps", "calcSize"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateCalc);
+    });
+    updateCalc();
+
+    // Sidebar search filter
+    document.getElementById("docSearch").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll("main section").forEach((sec) => {
+        const match = !q || sec.innerText.toLowerCase().includes(q) || (sec.dataset.title || "").includes(q);
+        sec.classList.toggle("hidden", !match);
+      });
+    });
+
+    // Active nav highlighting
+    document.querySelectorAll(".nav-list a").forEach((a) => {
+      a.addEventListener("click", () => {
+        document.querySelectorAll(".nav-list a").forEach((x) => x.classList.remove("active"));
+        a.classList.add("active");
+        document.getElementById("sidebar").classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>

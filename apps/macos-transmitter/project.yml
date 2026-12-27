@@ -1,0 +1,63 @@
+# XcodeGen spec for the PhotonBridge macOS transmitter.
+# Regenerate the project with:  xcodegen generate   (or just run ./build.sh)
+name: PhotonBridgeTransmitter
+options:
+  bundleIdPrefix: dev.photonbridge
+  deploymentTarget:
+    macOS: "13.0"   # must match MACOSX_DEPLOYMENT_TARGET in scripts/build-apple.sh
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: "NO"
+targets:
+  PhotonBridgeTransmitter:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+    dependencies:
+      # Static library + headers + module map built by scripts/build-apple.sh.
+      - framework: ../../target/apple/PhotonCore.xcframework
+        embed: false
+      - sdk: Metal.framework
+      - sdk: QuartzCore.framework
+      - sdk: IOKit.framework
+      - sdk: CoreVideo.framework
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleName: PhotonBridge Transmitter
+        CFBundleDisplayName: PhotonBridge Transmitter
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSMinimumSystemVersion: "13.0"
+        LSApplicationCategoryType: public.app-category.utilities
+        NSPrincipalClass: NSApplication
+        NSHighResolutionCapable: true
+        NSSupportsAutomaticGraphicsSwitching: true
+        NSHumanReadableCopyright: "PhotonBridge proof of concept."
+    settings:
+      base:
+        PRODUCT_NAME: PhotonBridge Transmitter
+        PRODUCT_MODULE_NAME: PhotonBridgeTransmitter
+        PRODUCT_BUNDLE_IDENTIFIER: dev.photonbridge.transmitter
+        # Ad-hoc signature ("Sign to Run Locally"): no team or certificate needed.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        # The app reads arbitrary user-selected files, so no App Sandbox.
+        ENABLE_APP_SANDBOX: "NO"
+        ENABLE_HARDENED_RUNTIME: "NO"
+        ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+        COMBINE_HIDPI_IMAGES: "YES"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        DEAD_CODE_STRIPPING: "YES"
+      configs:
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: -O
+          SWIFT_COMPILATION_MODE: wholemodule
+    scheme: {}

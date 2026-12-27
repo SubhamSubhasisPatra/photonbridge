@@ -1,0 +1,33 @@
+# PhotonBridge terminal transmitter.
+#
+# A self-contained workspace with NO third-party crates: everything here builds
+# from the Rust standard library alone, on Windows and macOS, with nothing but
+# `cargo build --release`. It is deliberately not a member of the core
+# workspace at the repository root.
+[workspace]
+resolver = "2"
+members = ["crates/pb-base", "crates/pb-archive", "crates/pb-fountain", "crates/pb-frame", "crates/pb-term", "crates/pbcli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+repository = "https://github.com/SubhamSubhasisPatra/photonbridge"
+homepage = "https://github.com/SubhamSubhasisPatra/photonbridge"
+
+[workspace.dependencies]
+pb-base     = { path = "crates/pb-base" }
+pb-archive  = { path = "crates/pb-archive" }
+pb-fountain = { path = "crates/pb-fountain" }
+pb-frame    = { path = "crates/pb-frame" }
+pb-term     = { path = "crates/pb-term" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "abort"
+
+[profile.dev]
+opt-level = 1

@@ -1,0 +1,51 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 480' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12'>
+<rect width='860' height='480' fill='white'/>
+<text x='78' y='26' font-size='16' font-weight='600' fill='#111827'>Verified goodput vs panel response, balanced profile (SIMULATED)</text>
+<text x='374' y='466' text-anchor='middle' fill='#374151'>panel pixel response time constant (ms)</text>
+<text transform='translate(18,234) rotate(-90)' text-anchor='middle' fill='#374151'>Mbit/s of original file bytes</text>
+<line x1='78' y1='420' x2='670' y2='420' stroke='#e5e7eb'/><text x='70' y='424' text-anchor='end' fill='#6b7280'>0</text>
+<line x1='78' y1='357.4341837874816' x2='670' y2='357.4341837874816' stroke='#e5e7eb'/><text x='70' y='361.4341837874816' text-anchor='end' fill='#6b7280'>5</text>
+<line x1='78' y1='294.86836757496314' x2='670' y2='294.86836757496314' stroke='#e5e7eb'/><text x='70' y='298.86836757496314' text-anchor='end' fill='#6b7280'>10</text>
+<line x1='78' y1='232.30255136244475' x2='670' y2='232.30255136244475' stroke='#e5e7eb'/><text x='70' y='236.30255136244475' text-anchor='end' fill='#6b7280'>15</text>
+<line x1='78' y1='169.73673514992632' x2='670' y2='169.73673514992632' stroke='#e5e7eb'/><text x='70' y='173.73673514992632' text-anchor='end' fill='#6b7280'>20</text>
+<line x1='78' y1='107.17091893740792' x2='670' y2='107.17091893740792' stroke='#e5e7eb'/><text x='70' y='111.17091893740792' text-anchor='end' fill='#6b7280'>25</text>
+<line x1='155.2173913043478' y1='48' x2='155.2173913043478' y2='420' stroke='#f3f4f6'/><text x='155.2173913043478' y='438' text-anchor='middle' fill='#6b7280'>2</text>
+<line x1='258.17391304347825' y1='48' x2='258.17391304347825' y2='420' stroke='#f3f4f6'/><text x='258.17391304347825' y='438' text-anchor='middle' fill='#6b7280'>4</text>
+<line x1='361.1304347826087' y1='48' x2='361.1304347826087' y2='420' stroke='#f3f4f6'/><text x='361.1304347826087' y='438' text-anchor='middle' fill='#6b7280'>6</text>
+<line x1='464.0869565217391' y1='48' x2='464.0869565217391' y2='420' stroke='#f3f4f6'/><text x='464.0869565217391' y='438' text-anchor='middle' fill='#6b7280'>8</text>
+<line x1='567.0434782608695' y1='48' x2='567.0434782608695' y2='420' stroke='#f3f4f6'/><text x='567.0434782608695' y='438' text-anchor='middle' fill='#6b7280'>10</text>
+<line x1='670' y1='48' x2='670' y2='420' stroke='#f3f4f6'/><text x='670' y='438' text-anchor='middle' fill='#6b7280'>12</text>
+<rect x='78' y='48' width='592' height='372' fill='none' stroke='#9ca3af'/>
+<polyline fill='none' stroke='#2563eb' stroke-width='2' points='78.0,232.2 155.2,233.5 258.2,233.8 361.1,232.7 464.1,232.7 670.0,232.8'/>
+<circle cx='78.0' cy='232.2' r='3' fill='#2563eb'/>
+<circle cx='155.2' cy='233.5' r='3' fill='#2563eb'/>
+<circle cx='258.2' cy='233.8' r='3' fill='#2563eb'/>
+<circle cx='361.1' cy='232.7' r='3' fill='#2563eb'/>
+<circle cx='464.1' cy='232.7' r='3' fill='#2563eb'/>
+<circle cx='670.0' cy='232.8' r='3' fill='#2563eb'/>
+<polyline fill='none' stroke='#dc2626' stroke-width='2' points='78.0,48.0 155.2,50.4 258.2,51.2 361.1,49.0 464.1,49.9 670.0,216.4'/>
+<circle cx='78.0' cy='48.0' r='3' fill='#dc2626'/>
+<circle cx='155.2' cy='50.4' r='3' fill='#dc2626'/>
+<circle cx='258.2' cy='51.2' r='3' fill='#dc2626'/>
+<circle cx='361.1' cy='49.0' r='3' fill='#dc2626'/>
+<circle cx='464.1' cy='49.9' r='3' fill='#dc2626'/>
+<circle cx='670.0' cy='216.4' r='3' fill='#dc2626'/>
+<polyline fill='none' stroke='#059669' stroke-width='2' points='78.0,104.9 155.2,137.3 258.2,190.2 361.1,162.2 464.1,155.7 670.0,182.5'/>
+<circle cx='78.0' cy='104.9' r='3' fill='#059669'/>
+<circle cx='155.2' cy='137.3' r='3' fill='#059669'/>
+<circle cx='258.2' cy='190.2' r='3' fill='#059669'/>
+<circle cx='361.1' cy='162.2' r='3' fill='#059669'/>
+<circle cx='464.1' cy='155.7' r='3' fill='#059669'/>
+<circle cx='670.0' cy='182.5' r='3' fill='#059669'/>
+<polyline fill='none' stroke='#d97706' stroke-width='2' points='78.0,263.4 155.2,276.8 258.2,291.6 361.1,274.6 464.1,259.0 670.0,234.3'/>
+<circle cx='78.0' cy='263.4' r='3' fill='#d97706'/>
+<circle cx='155.2' cy='276.8' r='3' fill='#d97706'/>
+<circle cx='258.2' cy='291.6' r='3' fill='#d97706'/>
+<circle cx='361.1' cy='274.6' r='3' fill='#d97706'/>
+<circle cx='464.1' cy='259.0' r='3' fill='#d97706'/>
+<circle cx='670.0' cy='234.3' r='3' fill='#d97706'/>
+<rect x='686' y='56' width='12' height='12' rx='2' fill='#2563eb'/><text x='704' y='66.5' fill='#111827'>30 data fps, 60 fps camera</text>
+<rect x='686' y='76' width='12' height='12' rx='2' fill='#dc2626'/><text x='704' y='86.5' fill='#111827'>60 data fps, 120 fps camera</text>
+<rect x='686' y='96' width='12' height='12' rx='2' fill='#059669'/><text x='704' y='106.5' fill='#111827'>60 data fps, 60 fps camera</text>
+<rect x='686' y='116' width='12' height='12' rx='2' fill='#d97706'/><text x='704' y='126.5' fill='#111827'>30 data fps, 30 fps camera</text>
+</svg>

@@ -1,0 +1,67 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/photon-protocol",
+    "crates/photon-fec",
+    "crates/photon-archive",
+    "crates/photon-codec",
+    "crates/photon-decoder",
+    "crates/photon-renderer",
+    "crates/photon-ffi",
+    "crates/photon-benchmark",
+    "tests",
+    "tests/cli-compat/base",
+    "tests/cli-compat/fountain",
+    "tests/cli-compat/frame",
+]
+# The desktop transmitter pulls in a GUI stack; it has its own lockfile and is
+# excluded here so that `cargo test` in the core workspace stays fast and headless.
+exclude = ["apps/windows-transmitter", "apps/cli-transmitter"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+repository = "https://github.com/SubhamSubhasisPatra/photonbridge"
+homepage = "https://github.com/SubhamSubhasisPatra/photonbridge"
+readme = "README.md"
+description = "One-way file transfer over light — display to camera with RaptorQ fountain coding and SHA-256 verification"
+keywords = ["optical", "fountain-code", "raptorq", "file-transfer", "air-gap"]
+categories = ["encoding", "command-line-utilities", "multimedia"]
+
+[workspace.dependencies]
+photon-protocol = { path = "crates/photon-protocol" }
+photon-fec      = { path = "crates/photon-fec" }
+photon-archive  = { path = "crates/photon-archive" }
+photon-codec    = { path = "crates/photon-codec" }
+photon-decoder  = { path = "crates/photon-decoder" }
+photon-renderer = { path = "crates/photon-renderer" }
+photon-benchmark = { path = "crates/photon-benchmark" }
+raptorq   = "2"
+sha2      = "0.10"
+zstd      = { version = "0.13", default-features = false }
+rayon     = "1.10"
+thiserror = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = false
+
+[profile.dev]
+opt-level = 1
+
+[profile.test]
+opt-level = 2
+
+# raptorq carries O(n^2) debug assertions that make large blocks unusably slow
+# in unoptimised builds; always build it optimised and without them.
+[profile.dev.package.raptorq]
+opt-level = 3
+debug-assertions = false
+
+[profile.test.package.raptorq]
+opt-level = 3
+debug-assertions = false

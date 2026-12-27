@@ -1,0 +1,66 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 480' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12'>
+<rect width='860' height='480' fill='white'/>
+<text x='78' y='26' font-size='16' font-weight='600' fill='#111827'>Pre-FEC bit error rate vs camera pixels per display pixel (simulated)</text>
+<text x='374' y='466' text-anchor='middle' fill='#374151'>camera pixels per display pixel</text>
+<text transform='translate(18,234) rotate(-90)' text-anchor='middle' fill='#374151'>bit error rate</text>
+<line x1='78' y1='420' x2='670' y2='420' stroke='#e5e7eb'/><text x='70' y='424' text-anchor='end' fill='#6b7280'>1e-6</text>
+<line x1='78' y1='352.5421994603091' x2='670' y2='352.5421994603091' stroke='#e5e7eb'/><text x='70' y='356.5421994603091' text-anchor='end' fill='#6b7280'>1e-5</text>
+<line x1='78' y1='285.08439892061824' x2='670' y2='285.08439892061824' stroke='#e5e7eb'/><text x='70' y='289.08439892061824' text-anchor='end' fill='#6b7280'>1e-4</text>
+<line x1='78' y1='217.6265983809274' x2='670' y2='217.6265983809274' stroke='#e5e7eb'/><text x='70' y='221.6265983809274' text-anchor='end' fill='#6b7280'>1e-3</text>
+<line x1='78' y1='150.16879784123654' x2='670' y2='150.16879784123654' stroke='#e5e7eb'/><text x='70' y='154.16879784123654' text-anchor='end' fill='#6b7280'>1e-2</text>
+<line x1='78' y1='82.71099730154566' x2='670' y2='82.71099730154566' stroke='#e5e7eb'/><text x='70' y='86.71099730154566' text-anchor='end' fill='#6b7280'>1e-1</text>
+<line x1='137.2' y1='48' x2='137.2' y2='420' stroke='#f3f4f6'/><text x='137.2' y='438' text-anchor='middle' fill='#6b7280'>1</text>
+<line x1='255.6' y1='48' x2='255.6' y2='420' stroke='#f3f4f6'/><text x='255.6' y='438' text-anchor='middle' fill='#6b7280'>1.2</text>
+<line x1='373.99999999999994' y1='48' x2='373.99999999999994' y2='420' stroke='#f3f4f6'/><text x='373.99999999999994' y='438' text-anchor='middle' fill='#6b7280'>1.4</text>
+<line x1='492.4' y1='48' x2='492.4' y2='420' stroke='#f3f4f6'/><text x='492.4' y='438' text-anchor='middle' fill='#6b7280'>1.6</text>
+<line x1='610.8' y1='48' x2='610.8' y2='420' stroke='#f3f4f6'/><text x='610.8' y='438' text-anchor='middle' fill='#6b7280'>1.8</text>
+<rect x='78' y='48' width='592' height='372' fill='none' stroke='#9ca3af'/>
+<polyline fill='none' stroke='#2563eb' stroke-width='2' points='78.0,420.0 196.4,420.0 314.8,420.0 433.2,420.0 551.6,420.0 670.0,420.0'/>
+<circle cx='78.0' cy='420.0' r='3' fill='#2563eb'/>
+<circle cx='196.4' cy='420.0' r='3' fill='#2563eb'/>
+<circle cx='314.8' cy='420.0' r='3' fill='#2563eb'/>
+<circle cx='433.2' cy='420.0' r='3' fill='#2563eb'/>
+<circle cx='551.6' cy='420.0' r='3' fill='#2563eb'/>
+<circle cx='670.0' cy='420.0' r='3' fill='#2563eb'/>
+<polyline fill='none' stroke='#dc2626' stroke-width='2' points='78.0,420.0 196.4,420.0 314.8,420.0 433.2,420.0 551.6,420.0 670.0,420.0'/>
+<circle cx='78.0' cy='420.0' r='3' fill='#dc2626'/>
+<circle cx='196.4' cy='420.0' r='3' fill='#dc2626'/>
+<circle cx='314.8' cy='420.0' r='3' fill='#dc2626'/>
+<circle cx='433.2' cy='420.0' r='3' fill='#dc2626'/>
+<circle cx='551.6' cy='420.0' r='3' fill='#dc2626'/>
+<circle cx='670.0' cy='420.0' r='3' fill='#dc2626'/>
+<polyline fill='none' stroke='#059669' stroke-width='2' points='78.0,129.1 196.4,420.0 314.8,420.0 433.2,420.0 551.6,420.0 670.0,420.0'/>
+<circle cx='78.0' cy='129.1' r='3' fill='#059669'/>
+<circle cx='196.4' cy='420.0' r='3' fill='#059669'/>
+<circle cx='314.8' cy='420.0' r='3' fill='#059669'/>
+<circle cx='433.2' cy='420.0' r='3' fill='#059669'/>
+<circle cx='551.6' cy='420.0' r='3' fill='#059669'/>
+<circle cx='670.0' cy='420.0' r='3' fill='#059669'/>
+<polyline fill='none' stroke='#d97706' stroke-width='2' points='78.0,65.4 196.4,81.2 314.8,105.4 433.2,221.4 551.6,420.0 670.0,420.0'/>
+<circle cx='78.0' cy='65.4' r='3' fill='#d97706'/>
+<circle cx='196.4' cy='81.2' r='3' fill='#d97706'/>
+<circle cx='314.8' cy='105.4' r='3' fill='#d97706'/>
+<circle cx='433.2' cy='221.4' r='3' fill='#d97706'/>
+<circle cx='551.6' cy='420.0' r='3' fill='#d97706'/>
+<circle cx='670.0' cy='420.0' r='3' fill='#d97706'/>
+<polyline fill='none' stroke='#7c3aed' stroke-width='2' points='78.0,66.8 196.4,97.0 314.8,117.5 433.2,141.4 551.6,171.3 670.0,196.0'/>
+<circle cx='78.0' cy='66.8' r='3' fill='#7c3aed'/>
+<circle cx='196.4' cy='97.0' r='3' fill='#7c3aed'/>
+<circle cx='314.8' cy='117.5' r='3' fill='#7c3aed'/>
+<circle cx='433.2' cy='141.4' r='3' fill='#7c3aed'/>
+<circle cx='551.6' cy='171.3' r='3' fill='#7c3aed'/>
+<circle cx='670.0' cy='196.0' r='3' fill='#7c3aed'/>
+<polyline fill='none' stroke='#0891b2' stroke-width='2' points='78.0,48.0 196.4,53.2 314.8,59.8 433.2,80.1 551.6,94.6 670.0,105.7'/>
+<circle cx='78.0' cy='48.0' r='3' fill='#0891b2'/>
+<circle cx='196.4' cy='53.2' r='3' fill='#0891b2'/>
+<circle cx='314.8' cy='59.8' r='3' fill='#0891b2'/>
+<circle cx='433.2' cy='80.1' r='3' fill='#0891b2'/>
+<circle cx='551.6' cy='94.6' r='3' fill='#0891b2'/>
+<circle cx='670.0' cy='105.7' r='3' fill='#0891b2'/>
+<rect x='686' y='56' width='12' height='12' rx='2' fill='#2563eb'/><text x='704' y='66.5' fill='#111827'>prototype</text>
+<rect x='686' y='76' width='12' height='12' rx='2' fill='#dc2626'/><text x='704' y='86.5' fill='#111827'>robust</text>
+<rect x='686' y='96' width='12' height='12' rx='2' fill='#059669'/><text x='704' y='106.5' fill='#111827'>balanced</text>
+<rect x='686' y='116' width='12' height='12' rx='2' fill='#d97706'/><text x='704' y='126.5' fill='#111827'>fast</text>
+<rect x='686' y='136' width='12' height='12' rx='2' fill='#7c3aed'/><text x='704' y='146.5' fill='#111827'>dense</text>
+<rect x='686' y='156' width='12' height='12' rx='2' fill='#0891b2'/><text x='704' y='166.5' fill='#111827'>extreme</text>
+</svg>

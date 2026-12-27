@@ -1,0 +1,9 @@
+[package]
+name = "pb-archive"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PBAR archive packer (std only, stored chunks)"
+
+[dependencies]
+pb-base.workspace = true

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/SubhamSubhasisPatra/photonbridge/security/advisories/new
+    about: Privately report security issues (archive extraction, FFI safety, decoder memory safety, integrity checks).
+  - name: Questions & general discussion
+    url: https://github.com/SubhamSubhasisPatra/photonbridge/discussions
+    about: Ask questions, share optical channel ideas, or discuss hardware setups.

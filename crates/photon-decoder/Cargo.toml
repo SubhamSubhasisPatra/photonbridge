@@ -1,0 +1,17 @@
+[package]
+name = "photon-decoder"
+description = "PhotonBridge receiver: frame detection, perspective correction, channel calibration, demodulation and session reassembly"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+photon-protocol.workspace = true
+photon-fec.workspace = true
+photon-codec.workspace = true
+photon-archive.workspace = true
+rayon.workspace = true
+thiserror.workspace = true

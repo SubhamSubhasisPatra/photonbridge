@@ -1,0 +1,17 @@
+[package]
+name = "cli-compat-fountain"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Checks the std-only terminal transmitter (fountain) against the reference implementation"
+
+[dependencies]
+pb-fountain = { path = "../../../apps/cli-transmitter/crates/pb-fountain" }
+photon-protocol.workspace = true
+photon-fec.workspace = true
+photon-archive.workspace = true
+photon-codec.workspace = true
+photon-decoder.workspace = true
+photon-renderer.workspace = true
+photon-benchmark.workspace = true

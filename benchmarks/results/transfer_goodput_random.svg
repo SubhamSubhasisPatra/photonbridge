@@ -1,0 +1,40 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 480' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12'>
+<rect width='860' height='480' fill='white'/>
+<text x='78' y='26' font-size='16' font-weight='600' fill='#111827'>Verified goodput, incompressible payloads (SIMULATED link)</text>
+<text x='374' y='466' text-anchor='middle' fill='#374151'>payload</text>
+<text transform='translate(18,234) rotate(-90)' text-anchor='middle' fill='#374151'>Mbit/s of original file bytes</text>
+<line x1='78' y1='420' x2='670' y2='420' stroke='#e5e7eb'/><text x='70' y='424' text-anchor='end' fill='#6b7280'>0</text>
+<line x1='78' y1='314.29355702180624' x2='670' y2='314.29355702180624' stroke='#e5e7eb'/><text x='70' y='318.29355702180624' text-anchor='end' fill='#6b7280'>20</text>
+<line x1='78' y1='208.58711404361242' x2='670' y2='208.58711404361242' stroke='#e5e7eb'/><text x='70' y='212.58711404361242' text-anchor='end' fill='#6b7280'>40</text>
+<line x1='78' y1='102.88067106541865' x2='670' y2='102.88067106541865' stroke='#e5e7eb'/><text x='70' y='106.88067106541865' text-anchor='end' fill='#6b7280'>60</text>
+<text x='137.2' y='438' text-anchor='middle' fill='#6b7280'>100 KB random</text>
+<rect x='89.8' y='329.9' width='21.8' height='90.1' fill='#2563eb'/>
+<rect x='113.5' y='282.5' width='21.8' height='137.5' fill='#dc2626'/>
+<rect x='137.2' y='177.9' width='21.8' height='242.1' fill='#059669'/>
+<rect x='160.9' y='370.9' width='21.8' height='49.1' fill='#d97706'/>
+<text x='255.60000000000002' y='438' text-anchor='middle' fill='#6b7280'>1 MB random</text>
+<rect x='208.2' y='339.1' width='21.8' height='80.9' fill='#2563eb'/>
+<rect x='231.9' y='265.2' width='21.8' height='154.8' fill='#dc2626'/>
+<rect x='255.6' y='99.2' width='21.8' height='320.8' fill='#059669'/>
+<rect x='279.3' y='375.8' width='21.8' height='44.2' fill='#d97706'/>
+<text x='374' y='438' text-anchor='middle' fill='#6b7280'>10 MB random</text>
+<rect x='326.6' y='340.2' width='21.8' height='79.8' fill='#2563eb'/>
+<rect x='350.3' y='262.1' width='21.8' height='157.9' fill='#dc2626'/>
+<rect x='374.0' y='80.7' width='21.8' height='339.3' fill='#059669'/>
+<rect x='397.7' y='376.0' width='21.8' height='44.0' fill='#d97706'/>
+<text x='492.40000000000003' y='438' text-anchor='middle' fill='#6b7280'>50 MB random</text>
+<rect x='445.0' y='340.4' width='21.8' height='79.6' fill='#2563eb'/>
+<rect x='468.7' y='262.1' width='21.8' height='157.9' fill='#dc2626'/>
+<rect x='492.4' y='77.3' width='21.8' height='342.7' fill='#059669'/>
+<rect x='516.1' y='376.0' width='21.8' height='44.0' fill='#d97706'/>
+<text x='610.8000000000001' y='438' text-anchor='middle' fill='#6b7280'>100 MB random</text>
+<rect x='563.4' y='340.9' width='21.8' height='79.1' fill='#2563eb'/>
+<rect x='587.1' y='262.3' width='21.8' height='157.7' fill='#dc2626'/>
+<rect x='610.8' y='75.6' width='21.8' height='344.4' fill='#059669'/>
+<rect x='634.5' y='375.9' width='21.8' height='44.1' fill='#d97706'/>
+<rect x='78' y='48' width='592' height='372' fill='none' stroke='#9ca3af'/>
+<rect x='686' y='56' width='12' height='12' rx='2' fill='#2563eb'/><text x='704' y='66.5' fill='#111827'>balanced-30</text>
+<rect x='686' y='76' width='12' height='12' rx='2' fill='#dc2626'/><text x='704' y='86.5' fill='#111827'>balanced-60</text>
+<rect x='686' y='96' width='12' height='12' rx='2' fill='#059669'/><text x='704' y='106.5' fill='#111827'>fast-60</text>
+<rect x='686' y='116' width='12' height='12' rx='2' fill='#d97706'/><text x='704' y='126.5' fill='#111827'>robust-30-harsh</text>
+</svg>

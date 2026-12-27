@@ -1,0 +1,49 @@
+# Rust
+target/
+apps/windows-transmitter/target/
+apps/cli-transmitter/target/
+
+# Xcode / XcodeGen / Apple artifacts
+*.xcodeproj/
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.ipa
+*.xcarchive
+
+# Node tooling (not part of the product)
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+
+# Secrets, credentials & local environment overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+*.mobileprovision
+
+# Release & diagnostic artifacts
+dist/
+*.pbcap
+stress_dump.png
+
+# Local agent / tool outputs
+.worktrees/
+.claude/
+graphify-out/
+
+# Compiled polyglot CLI binaries
+apps/cli-ports/cpp/pbcli
+apps/cli-ports/cpp/pbcli.exe
+apps/cli-ports/go/pbcli
+apps/cli-ports/go/pbcli.exe
+apps/cli-ports/java/*.class

@@ -1,0 +1,26 @@
+[package]
+name = "photon-integration-tests"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "End-to-end tests: files -> frames -> simulated camera -> files"
+
+[lib]
+path = "support.rs"
+
+[dependencies]
+photon-protocol.workspace = true
+photon-archive.workspace = true
+photon-codec.workspace = true
+photon-decoder.workspace = true
+photon-renderer.workspace = true
+photon-benchmark.workspace = true
+
+[[test]]
+name = "end_to_end"
+path = "end_to_end.rs"
+
+[[test]]
+name = "robustness"
+path = "robustness.rs"

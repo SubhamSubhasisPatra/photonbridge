@@ -1,0 +1,9 @@
+profile,render_ms_per_frame,render_fps,decode_tracking_ms_4k,decode_acquire_ms_4k,decode_fps_4k,lock_us,register_us,sample_us,decode_us
+prototype,0.76,1323,1.70,13.96,587,90,698,617,294
+robust,0.80,1253,2.01,10.97,498,96,708,738,464
+balanced,1.31,763,2.00,7.48,500,91,473,773,661
+fast,1.82,549,3.22,9.00,311,104,512,1339,1259
+dense,1.36,734,2.45,16.23,408,98,488,692,1171
+extreme,1.91,523,3.71,14.37,270,105,519,1300,1779
+pack-random,266.2,,,,,,,,
+pack-source,321.9,,,,,,,,

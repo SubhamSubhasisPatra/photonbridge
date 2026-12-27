@@ -1,0 +1,17 @@
+# Normalize text line endings across macOS, Linux, and Windows contributors
+* text=auto eol=lf
+
+# Windows PowerShell scripts
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.icns binary
+*.pdf binary
+
+# Mark generated benchmark plots/data so PR diffs and GitHub language stats stay clean
+benchmarks/results/** linguist-generated=true
+experiments/*/results/** linguist-generated=true

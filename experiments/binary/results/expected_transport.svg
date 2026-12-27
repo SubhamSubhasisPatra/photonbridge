@@ -1,0 +1,44 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 480' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12'>
+<rect width='860' height='480' fill='white'/>
+<text x='78' y='26' font-size='16' font-weight='600' fill='#111827'>Binary (black/white) cells: expected transport at 30 frames/s (SIMULATED)</text>
+<text x='374' y='466' text-anchor='middle' fill='#374151'>cell size (display pixels)</text>
+<text transform='translate(18,234) rotate(-90)' text-anchor='middle' fill='#374151'>Mbit/s</text>
+<line x1='78' y1='420' x2='670' y2='420' stroke='#e5e7eb'/><text x='70' y='424' text-anchor='end' fill='#6b7280'>0</text>
+<line x1='78' y1='355.9292328042328' x2='670' y2='355.9292328042328' stroke='#e5e7eb'/><text x='70' y='359.9292328042328' text-anchor='end' fill='#6b7280'>2</text>
+<line x1='78' y1='291.8584656084656' x2='670' y2='291.8584656084656' stroke='#e5e7eb'/><text x='70' y='295.8584656084656' text-anchor='end' fill='#6b7280'>4</text>
+<line x1='78' y1='227.7876984126984' x2='670' y2='227.7876984126984' stroke='#e5e7eb'/><text x='70' y='231.7876984126984' text-anchor='end' fill='#6b7280'>6</text>
+<line x1='78' y1='163.71693121693124' x2='670' y2='163.71693121693124' stroke='#e5e7eb'/><text x='70' y='167.71693121693124' text-anchor='end' fill='#6b7280'>8</text>
+<line x1='78' y1='99.646164021164' x2='670' y2='99.646164021164' stroke='#e5e7eb'/><text x='70' y='103.646164021164' text-anchor='end' fill='#6b7280'>10</text>
+<line x1='78' y1='48' x2='78' y2='420' stroke='#f3f4f6'/><text x='78' y='438' text-anchor='middle' fill='#6b7280'>1</text>
+<line x1='176.66666666666666' y1='48' x2='176.66666666666666' y2='420' stroke='#f3f4f6'/><text x='176.66666666666666' y='438' text-anchor='middle' fill='#6b7280'>1.5</text>
+<line x1='275.3333333333333' y1='48' x2='275.3333333333333' y2='420' stroke='#f3f4f6'/><text x='275.3333333333333' y='438' text-anchor='middle' fill='#6b7280'>2</text>
+<line x1='374' y1='48' x2='374' y2='420' stroke='#f3f4f6'/><text x='374' y='438' text-anchor='middle' fill='#6b7280'>2.5</text>
+<line x1='472.66666666666663' y1='48' x2='472.66666666666663' y2='420' stroke='#f3f4f6'/><text x='472.66666666666663' y='438' text-anchor='middle' fill='#6b7280'>3</text>
+<line x1='571.3333333333334' y1='48' x2='571.3333333333334' y2='420' stroke='#f3f4f6'/><text x='571.3333333333334' y='438' text-anchor='middle' fill='#6b7280'>3.5</text>
+<line x1='670' y1='48' x2='670' y2='420' stroke='#f3f4f6'/><text x='670' y='438' text-anchor='middle' fill='#6b7280'>4</text>
+<rect x='78' y='48' width='592' height='372' fill='none' stroke='#9ca3af'/>
+<polyline fill='none' stroke='#2563eb' stroke-width='2' points='78.0,279.9 275.3,48.0 472.7,254.7 670.0,329.5'/>
+<circle cx='78.0' cy='279.9' r='3' fill='#2563eb'/>
+<circle cx='275.3' cy='48.0' r='3' fill='#2563eb'/>
+<circle cx='472.7' cy='254.7' r='3' fill='#2563eb'/>
+<circle cx='670.0' cy='329.5' r='3' fill='#2563eb'/>
+<polyline fill='none' stroke='#dc2626' stroke-width='2' points='78.0,420.0 275.3,48.0 472.7,254.7 670.0,329.5'/>
+<circle cx='78.0' cy='420.0' r='3' fill='#dc2626'/>
+<circle cx='275.3' cy='48.0' r='3' fill='#dc2626'/>
+<circle cx='472.7' cy='254.7' r='3' fill='#dc2626'/>
+<circle cx='670.0' cy='329.5' r='3' fill='#dc2626'/>
+<polyline fill='none' stroke='#059669' stroke-width='2' points='78.0,420.0 275.3,101.1 472.7,254.7 670.0,329.5'/>
+<circle cx='78.0' cy='420.0' r='3' fill='#059669'/>
+<circle cx='275.3' cy='101.1' r='3' fill='#059669'/>
+<circle cx='472.7' cy='254.7' r='3' fill='#059669'/>
+<circle cx='670.0' cy='329.5' r='3' fill='#059669'/>
+<polyline fill='none' stroke='#d97706' stroke-width='2' points='78.0,420.0 275.3,420.0 472.7,254.7 670.0,329.5'/>
+<circle cx='78.0' cy='420.0' r='3' fill='#d97706'/>
+<circle cx='275.3' cy='420.0' r='3' fill='#d97706'/>
+<circle cx='472.7' cy='254.7' r='3' fill='#d97706'/>
+<circle cx='670.0' cy='329.5' r='3' fill='#d97706'/>
+<rect x='686' y='56' width='12' height='12' rx='2' fill='#2563eb'/><text x='704' y='66.5' fill='#111827'>binary, blur 0.5</text>
+<rect x='686' y='76' width='12' height='12' rx='2' fill='#dc2626'/><text x='704' y='86.5' fill='#111827'>binary, blur 1</text>
+<rect x='686' y='96' width='12' height='12' rx='2' fill='#059669'/><text x='704' y='106.5' fill='#111827'>binary, blur 1.5</text>
+<rect x='686' y='116' width='12' height='12' rx='2' fill='#d97706'/><text x='704' y='126.5' fill='#111827'>binary, blur 2</text>
+</svg>

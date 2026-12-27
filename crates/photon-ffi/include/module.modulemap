@@ -1,0 +1,4 @@
+module PhotonCore {
+    header "photon.h"
+    export *
+}

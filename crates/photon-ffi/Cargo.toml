@@ -1,0 +1,20 @@
+[package]
+name = "photon-ffi"
+description = "C ABI over the PhotonBridge transmitter and receiver cores (used by the macOS and iOS apps)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+photon-protocol.workspace = true
+photon-codec.workspace = true
+photon-archive.workspace = true
+photon-decoder.workspace = true
+photon-renderer.workspace = true
+rayon.workspace = true

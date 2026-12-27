@@ -1,0 +1,14 @@
+[package]
+name = "pbcli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PhotonBridge terminal transmitter"
+
+[dependencies]
+pb-frame.workspace = true
+pb-term.workspace = true
+
+[[bin]]
+name = "pbcli"
+path = "src/main.rs"

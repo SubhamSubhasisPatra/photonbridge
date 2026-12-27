@@ -1,0 +1,59 @@
+[package]
+name = "photonbridge-transmitter"
+description = "PhotonBridge desktop transmitter (Windows 11 first; also builds on macOS for smoke tests)"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+license = "MIT"
+repository = "https://github.com/SubhamSubhasisPatra/photonbridge"
+homepage = "https://github.com/SubhamSubhasisPatra/photonbridge"
+publish = false
+
+# Standalone crate: the repository root excludes this directory from the core
+# workspace, so it has its own Cargo.lock and target/ directory.
+[workspace]
+
+[dependencies]
+# The transmitter core. Every pixel that reaches the screen comes from
+# photon-renderer; nothing in this crate encodes or alters data.
+photon-renderer = { path = "../../crates/photon-renderer" }
+photon-codec    = { path = "../../crates/photon-codec" }
+photon-archive  = { path = "../../crates/photon-archive" }
+
+# Control window. Exact pins: eframe 0.38.1 is built against wgpu 30 and
+# winit 0.30, and the transmission window shares the same event loop and the
+# same wgpu crate, so these four versions have to move together.
+eframe = { version = "=0.38.1", default-features = false, features = ["wgpu_no_default_features", "default_fonts"] }
+# Bundles the monochrome icon/emoji fonts, so the few symbols the UI uses do
+# not depend on which fonts a particular Windows installation has.
+egui   = { version = "=0.38.1", default-features = false, features = ["default_fonts", "monochrome_emoji_fonts"] }
+wgpu   = { version = "=30.0.2", default-features = false, features = ["std", "parking_lot", "dx12", "vulkan", "metal", "wgsl"] }
+winit  = { version = "=0.30.13", default-features = false, features = ["rwh_06"] }
+rfd    = "=0.18.0"
+pollster = "=1.0.3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_System_Power",
+    "Win32_System_Threading",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = false
+
+[profile.dev]
+opt-level = 1
+
+# raptorq carries O(n^2) debug assertions; same override as the core workspace.
+[profile.dev.package.raptorq]
+opt-level = 3
+debug-assertions = false
+
+[profile.test.package.raptorq]
+opt-level = 3
+debug-assertions = false

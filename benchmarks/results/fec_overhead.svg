@@ -1,0 +1,33 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 480' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='12'>
+<rect width='860' height='480' fill='white'/>
+<text x='78' y='26' font-size='16' font-weight='600' fill='#111827'>Extra transmission needed at 20% tile loss</text>
+<text x='374' y='466' text-anchor='middle' fill='#374151'>object size</text>
+<text transform='translate(18,234) rotate(-90)' text-anchor='middle' fill='#374151'>% above the ideal 1/(1-p)</text>
+<line x1='78' y1='420' x2='670' y2='420' stroke='#e5e7eb'/><text x='70' y='424' text-anchor='end' fill='#6b7280'>0</text>
+<line x1='78' y1='341.24704041297036' x2='670' y2='341.24704041297036' stroke='#e5e7eb'/><text x='70' y='345.24704041297036' text-anchor='end' fill='#6b7280'>100</text>
+<line x1='78' y1='262.4940808259407' x2='670' y2='262.4940808259407' stroke='#e5e7eb'/><text x='70' y='266.4940808259407' text-anchor='end' fill='#6b7280'>200</text>
+<line x1='78' y1='183.74112123891103' x2='670' y2='183.74112123891103' stroke='#e5e7eb'/><text x='70' y='187.74112123891103' text-anchor='end' fill='#6b7280'>300</text>
+<line x1='78' y1='104.9881616518814' x2='670' y2='104.9881616518814' stroke='#e5e7eb'/><text x='70' y='108.9881616518814' text-anchor='end' fill='#6b7280'>400</text>
+<text x='137.2' y='438' text-anchor='middle' fill='#6b7280'>K=10</text>
+<rect x='89.8' y='419.7' width='29.0' height='0.3' fill='#2563eb'/>
+<rect x='121.4' y='361.1' width='29.0' height='58.9' fill='#dc2626'/>
+<rect x='153.0' y='380.5' width='29.0' height='39.5' fill='#059669'/>
+<text x='255.60000000000002' y='438' text-anchor='middle' fill='#6b7280'>K=36</text>
+<rect x='239.8' y='368.0' width='29.0' height='52.0' fill='#dc2626'/>
+<rect x='271.4' y='326.1' width='29.0' height='93.9' fill='#059669'/>
+<text x='374' y='438' text-anchor='middle' fill='#6b7280'>K=100</text>
+<rect x='326.6' y='419.4' width='29.0' height='0.6' fill='#2563eb'/>
+<rect x='358.2' y='389.7' width='29.0' height='30.3' fill='#dc2626'/>
+<rect x='389.8' y='286.3' width='29.0' height='133.7' fill='#059669'/>
+<text x='492.40000000000003' y='438' text-anchor='middle' fill='#6b7280'>K=1000</text>
+<rect x='476.6' y='407.1' width='29.0' height='12.9' fill='#dc2626'/>
+<rect x='508.2' y='219.2' width='29.0' height='200.8' fill='#059669'/>
+<text x='610.8000000000001' y='438' text-anchor='middle' fill='#6b7280'>K=10000</text>
+<rect x='563.4' y='419.9' width='29.0' height='0.1' fill='#2563eb'/>
+<rect x='595.0' y='414.2' width='29.0' height='5.8' fill='#dc2626'/>
+<rect x='626.6' y='75.6' width='29.0' height='344.4' fill='#059669'/>
+<rect x='78' y='48' width='592' height='372' fill='none' stroke='#9ca3af'/>
+<rect x='686' y='56' width='12' height='12' rx='2' fill='#2563eb'/><text x='704' y='66.5' fill='#111827'>raptorq</text>
+<rect x='686' y='76' width='12' height='12' rx='2' fill='#dc2626'/><text x='704' y='86.5' fill='#111827'>lt</text>
+<rect x='686' y='96' width='12' height='12' rx='2' fill='#059669'/><text x='704' y='106.5' fill='#111827'>carousel</text>
+</svg>

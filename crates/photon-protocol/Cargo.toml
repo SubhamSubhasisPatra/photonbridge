@@ -1,0 +1,13 @@
+[package]
+name = "photon-protocol"
+description = "PhotonBridge wire formats: packet header, frame descriptor, modulation tables, whitening"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+crc32fast = "1"
+thiserror.workspace = true

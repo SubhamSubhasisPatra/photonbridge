@@ -1,0 +1,11 @@
+[package]
+name = "pb-frame"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PB/1 frame layout, frame encoder and transmit session for the terminal profile"
+
+[dependencies]
+pb-base.workspace = true
+pb-archive.workspace = true
+pb-fountain.workspace = true

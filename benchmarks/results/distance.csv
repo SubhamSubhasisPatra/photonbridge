@@ -1,0 +1,16 @@
+panel,distance_cm,fov_width_mm,region_px,module_px,fill,cam_px_per_display_px,profile,tile_success,pre_fec_ber,payload_bytes_per_frame,expected_transport_mbps_30,expected_transport_mbps_60
+24" 1080p monitor,20,280,640x360,2,0.632,3.79,1 px cells, 8 colours,1.0000,3.234e-5,63072,15.14,30.27
+24" 1080p monitor,30,420,1280x720,4,0.843,2.53,2 px cells, 8 colours,1.0000,0.000e0,63648,15.28,30.55
+24" 1080p monitor,30,420,1280x720,4,0.843,2.53,1 px cells, 8 colours,0.0000,1.006e-1,229600,0.00,0.00
+24" 1080p monitor,40,560,1600x900,5,0.790,1.90,3 px cells, 8 colours,1.0000,0.000e0,42640,10.23,20.47
+24" 1080p monitor,40,560,1600x900,5,0.790,1.90,2 px cells, 8 colours,1.0000,0.000e0,96768,23.22,46.45
+24" 1080p monitor,50,700,1920x1080,6,0.758,1.52,3 px cells, 8 colours,1.0000,0.000e0,63360,15.21,30.41
+24" 1080p monitor,50,700,1920x1080,6,0.758,1.52,2 px cells, 8 colours,1.0000,5.664e-4,140160,33.64,67.28
+15.6" 1080p laptop,20,280,1280x720,4,0.819,2.46,2 px cells, 8 colours,1.0000,0.000e0,63648,15.28,30.55
+15.6" 1080p laptop,20,280,1280x720,4,0.819,2.46,1 px cells, 8 colours,0.0000,1.011e-1,229600,0.00,0.00
+15.6" 1080p laptop,30,420,1920x1080,6,0.819,1.64,3 px cells, 8 colours,1.0000,0.000e0,63360,15.21,30.41
+15.6" 1080p laptop,30,420,1920x1080,6,0.819,1.64,2 px cells, 8 colours,1.0000,4.516e-6,140160,33.64,67.28
+15.6" 1080p laptop,40,560,1920x1080,6,0.614,1.23,4 px cells, 8 colours,1.0000,0.000e0,34880,8.37,16.74
+15.6" 1080p laptop,40,560,1920x1080,6,0.614,1.23,3 px cells, 8 colours,1.0000,0.000e0,63360,15.21,30.41
+15.6" 1080p laptop,50,700,1920x1080,6,0.491,0.98,5 px cells, 8 colours,1.0000,0.000e0,21728,5.21,10.43
+15.6" 1080p laptop,50,700,1920x1080,6,0.491,0.98,4 px cells, 8 colours,1.0000,0.000e0,34880,8.37,16.74

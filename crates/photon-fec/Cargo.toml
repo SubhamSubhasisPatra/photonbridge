@@ -1,0 +1,13 @@
+[package]
+name = "photon-fec"
+description = "PhotonBridge forward error correction: Reed-Solomon inner code, RaptorQ fountain outer code"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+raptorq.workspace = true
+thiserror.workspace = true

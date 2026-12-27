@@ -1,0 +1,15 @@
+[package]
+name = "photon-codec"
+description = "PhotonBridge optical modulation engine: frame layout, cell mapping and frame rendering"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+photon-protocol.workspace = true
+photon-fec.workspace = true
+rayon.workspace = true
+thiserror.workspace = true

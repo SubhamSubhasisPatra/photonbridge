@@ -1,0 +1,24 @@
+[package]
+name = "photon-benchmark"
+description = "PhotonBridge synthetic camera channel, end-to-end link harness and benchmark suite"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "photon-bench"
+path = "src/main.rs"
+
+[dependencies]
+photon-protocol.workspace = true
+photon-fec.workspace = true
+photon-codec.workspace = true
+photon-archive.workspace = true
+photon-decoder.workspace = true
+photon-renderer.workspace = true
+rayon.workspace = true
+png = "0.17"
+libc = "0.2"
