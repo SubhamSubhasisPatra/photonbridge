@@ -1,13 +1,12 @@
 <div align="center">
 
-<h1>PhotonBridge</h1>
-
-<h3><em>One-way file transfer over light.</em></h3>
+<h1>
+  <img src="docs/assets/hero.svg" width="100%" alt="PhotonBridge — one-way file transfer over light. No network, no cable, no radio." />
+</h1>
 
 <p>
-  No network. No cable. No radio. No return path.<br/>
-  A display or terminal emits coded optical frames; a camera decodes them<br/>
-  on-device and rebuilds every file — verified bit-for-bit with SHA-256.
+  A display or terminal emits coded optical frames. A camera decodes them on-device<br/>
+  and rebuilds every file, verified bit-for-bit with SHA-256. No return path needed.
 </p>
 
 <p>
@@ -24,18 +23,18 @@
 
 <p>
   <a href="https://github.com/SubhamSubhasisPatra/photonbridge/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/SubhamSubhasisPatra/photonbridge/actions/workflows/ci.yml/badge.svg" /></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-141413?style=flat-square" /></a>
-  <img alt="Core: Rust 1.80+" src="https://img.shields.io/badge/core-Rust%201.80%2B-C15F3C?style=flat-square" />
-  <img alt="CLI: Py · JS · Go · C++ · Java" src="https://img.shields.io/badge/CLI-Py%20%C2%B7%20JS%20%C2%B7%20Go%20%C2%B7%20C%2B%2B%20%C2%B7%20Java-141413?style=flat-square" />
-  <img alt="FEC: RaptorQ RFC 6330" src="https://img.shields.io/badge/FEC-RaptorQ%20RFC%206330-C15F3C?style=flat-square" />
-  <img alt="Integrity: SHA-256" src="https://img.shields.io/badge/integrity-SHA--256-5C5A52?style=flat-square" />
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1D1D1F?style=flat-square" /></a>
+  <img alt="Core: Rust 1.80+" src="https://img.shields.io/badge/core-Rust%201.80%2B-2E9FF4?style=flat-square" />
+  <img alt="CLI: Py · JS · Go · C++ · Java" src="https://img.shields.io/badge/CLI-Py%20%C2%B7%20JS%20%C2%B7%20Go%20%C2%B7%20C%2B%2B%20%C2%B7%20Java-1D1D1F?style=flat-square" />
+  <img alt="FEC: RaptorQ RFC 6330" src="https://img.shields.io/badge/FEC-RaptorQ%20RFC%206330-38D9A0?style=flat-square" />
+  <img alt="Integrity: SHA-256" src="https://img.shields.io/badge/integrity-SHA--256-62666D?style=flat-square" />
 </p>
 
 </div>
 
 ---
 
-> **Honest status before you rely on anything.** PhotonBridge passes all unit tests and simulated display-to-camera end-to-end tests (88/88 simulated transfers verified), with CPU timings measured on Apple M4 Pro. **No real display-to-iPhone hardware transfer has been completed yet.** The best published real-world screen-to-phone transfer is ~3.4 Mbit/s ([`docs/research.md`](docs/research.md)). Every figure below is strictly labeled as **arithmetic**, **simulated**, **measured on host**, or **not measured**.
+> **Status.** Tested on a real iPhone: screen-to-phone transfer works (maintainer's own test). Hardware throughput has not been recorded yet, so the speed figures below are labelled **arithmetic**, **simulated** or **measured on host**. Automated checks cover unit tests and 88/88 simulated display-to-camera transfers. The best published real-world screen-to-phone rate is ~3.4 Mbit/s ([`docs/research.md`](docs/research.md)).
 
 ---
 
@@ -102,7 +101,7 @@ From [`benchmarks/results/REPORT.md`](benchmarks/results/REPORT.md) and [`docs/p
 | Simulated transfers verified | 88 / 88 | **Simulated** |
 | Encoder cost per 1080p frame | 1.3 ms | **Measured** (M4 Pro) |
 | Decoder cost per 4K tracking frame | 2.0 ms | **Measured** (M4 Pro, synthetic) |
-| Real display &rarr; real iPhone | — | **Not measured** |
+| Real display &rarr; real iPhone | Works; throughput not recorded | **Tested** (maintainer) |
 
 ---
 

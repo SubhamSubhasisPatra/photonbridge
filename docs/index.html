@@ -521,7 +521,7 @@
         </div>
 
         <div class="callout">
-          <strong>Honesty about numbers:</strong> The Rust core, simulated-camera end-to-end tests (<strong>88 / 88 verified</strong>), and all five polyglot CLI ports pass locally. <strong>No real display-to-iPhone hardware transfer has been measured yet.</strong> Published real-world screen-to-phone goodput sits around ~3.4 Mbit/s (<a href="research.md" style="color: var(--accent);">research.md</a>).
+          <strong>Honesty about numbers:</strong> The Rust core, simulated-camera end-to-end tests (<strong>88 / 88 verified</strong>), and all five polyglot CLI ports pass locally. <strong>Screen-to-iPhone transfer has been tested on a real iPhone and works</strong> (maintainer's own test); hardware throughput has not been recorded yet. Published real-world screen-to-phone goodput sits around ~3.4 Mbit/s (<a href="research.md" style="color: var(--accent);">research.md</a>).
         </div>
 
         <div class="grid-3">
@@ -715,7 +715,7 @@ java apps/cli-ports/java/PbCli.java Cargo.toml --dry-run</code></pre>
               <tr><td><em>balanced</em> (100 MB source tree, 5.6&times; zstd)</td><td>77 Mbit/s original bytes</td><td>Simulated</td></tr>
               <tr><td>Simulated transfers verified</td><td>88 / 88</td><td>Simulated</td></tr>
               <tr><td>1080p frame encode / 4K tracking decode</td><td>1.3 ms / 2.0 ms</td><td>Measured (M4 Pro)</td></tr>
-              <tr><td>Real display &rarr; real iPhone</td><td>Not yet measured</td><td>Hardware</td></tr>
+              <tr><td>Real display &rarr; real iPhone</td><td>Works; throughput not recorded</td><td>Tested (maintainer)</td></tr>
             </tbody>
           </table>
         </div>
